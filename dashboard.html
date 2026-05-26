@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Secure Auth System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container" style="top: 80px;"></div>
+
+  <div class="dashboard-wrapper">
+    <!-- Floating Background Shapes in main dashboard -->
+    <div class="bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-logo">
+          <div class="logo-icon">S</div>
+          <span>SecureAuth</span>
+        </div>
+        <nav class="sidebar-menu">
+          <a class="menu-item active" onclick="switchTab('overview', this)" id="tab-btn-overview">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+            Overview
+          </a>
+          <a class="menu-item" onclick="switchTab('activity', this)" id="tab-btn-activity">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            Activity Logs
+          </a>
+          <a class="menu-item" onclick="switchTab('settings', this)" id="tab-btn-settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            Settings
+          </a>
+          <a class="menu-item" onclick="switchTab('system', this)" id="tab-btn-system">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+            System Status
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-sidebar-card">
+          <div class="user-avatar" id="avatarIcon">U</div>
+          <div class="user-sidebar-info">
+            <div class="user-sidebar-name" id="userSidebarName">Loading...</div>
+            <div class="user-sidebar-role" id="userSidebarRole">Role: User</div>
+          </div>
+        </div>
+        <a class="menu-item" onclick="logout()" style="color: var(--error-color); border: 1px solid rgba(239, 68, 68, 0.1);">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN PANEL -->
+    <main class="main-content">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-welcome">
+          <h1 id="welcomeTitle">Welcome, loading...</h1>
+          <p id="currentDate">May 26, 2026</p>
+        </div>
+        <div class="header-actions">
+          <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark/light theme">
+            <!-- Moon Icon -->
+            <svg class="moon-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <!-- Sun Icon -->
+            <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- GRID LAYOUT -->
+      <div class="dashboard-grid">
+        
+        <!-- PANEL: OVERVIEW -->
+        <div id="panel-overview" class="tab-panel active">
+          <div class="stats-container">
+            <!-- Stat 1: Security Score -->
+            <div class="stat-card security-gauge-card">
+              <div class="stat-card-info">
+                <h3>Security Score</h3>
+                <div class="value" id="security-score">85%</div>
+                <div class="sub-text">Account status: Secure</div>
+              </div>
+              <div class="circle-progress-container">
+                <svg>
+                  <circle class="circle-bg" cx="40" cy="40" r="36"></circle>
+                  <circle class="circle-val" cx="40" cy="40" r="36" id="score-gauge"></circle>
+                </svg>
+                <div class="circle-percentage" id="score-text">85%</div>
+              </div>
+            </div>
+
+            <!-- Stat 2: Active Session -->
+            <div class="stat-card">
+              <div class="stat-card-icon">
+                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </div>
+              <div class="stat-card-info">
+                <h3>Active Session</h3>
+                <div class="value" id="session-time">59m 30s</div>
+                <div class="sub-text">Time until token expires</div>
+              </div>
+            </div>
+
+            <!-- Stat 3: Last Sync -->
+            <div class="stat-card">
+              <div class="stat-card-icon" style="color: var(--secondary-color); background: rgba(236, 72, 153, 0.15)">
+                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <div class="stat-card-info">
+                <h3>Account Tier</h3>
+                <div class="value" id="account-tier" style="text-transform: capitalize;">Standard</div>
+                <div class="sub-text" id="role-subtitle">Access: User permissions</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overview banner -->
+          <div class="table-panel-card" style="margin-top: 30px; background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(236, 72, 153, 0.08) 100%);">
+            <h3 style="margin-bottom: 10px; font-size: 20px;">Protect Your Account</h3>
+            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 15px;">Your authentication session is backed by a secure JSON Web Token (JWT) database storage mechanism. Never share your authorization tokens or credentials with anyone.</p>
+            <button class="btn-primary" onclick="switchTab('settings', document.getElementById('tab-btn-settings'))" style="width: auto; padding: 10px 20px; font-size: 14px;">Review Settings</button>
+          </div>
+        </div>
+
+        <!-- PANEL: ACTIVITY LOGS -->
+        <div id="panel-activity" class="tab-panel">
+          <div class="table-panel-card">
+            <div class="table-header">
+              <h3>Recent Security Operations</h3>
+              <button class="btn-primary" onclick="refreshLogs()" style="width: auto; padding: 8px 16px; font-size: 13px;">Refresh Table</button>
+            </div>
+            <div class="modern-table-wrapper">
+              <table class="modern-table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Timestamp</th>
+                    <th>Device/Browser</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="logsTableBody">
+                  <!-- JS dynamically fills this -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL: SETTINGS -->
+        <div id="panel-settings" class="tab-panel">
+          <div class="settings-grid">
+            <!-- Profile Info Card -->
+            <div class="settings-card">
+              <h3>Account Profile</h3>
+              <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">General information and access level parameters tied to your secure authentication token.</p>
+              
+              <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div>
+                  <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Username</label>
+                  <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--panel-border); padding: 12px; border-radius: 8px; margin-top: 4px; font-weight: 600;" id="settings-username">Username</div>
+                </div>
+                <div>
+                  <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Assigned Role</label>
+                  <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--panel-border); padding: 12px; border-radius: 8px; margin-top: 4px; font-weight: 600; text-transform: uppercase; color: var(--primary-color);" id="settings-role">user</div>
+                </div>
+                <div>
+                  <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Token Encryption algorithm</label>
+                  <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--panel-border); padding: 12px; border-radius: 8px; margin-top: 4px; font-weight: 600; font-family: monospace;">HMAC-SHA256 (HS256)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Password Policy Simulator -->
+            <div class="settings-card">
+              <h3>Change Password</h3>
+              <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">Update credentials securely (Simulated Client-Side API call).</p>
+              
+              <div class="form-group">
+                <label for="oldPass">Current Password</label>
+                <div class="input-container">
+                  <span class="input-icon-left">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  </span>
+                  <input type="password" id="oldPass" placeholder="••••••••">
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 24px;">
+                <label for="newPass">New Password</label>
+                <div class="input-container">
+                  <span class="input-icon-left">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  </span>
+                  <input type="password" id="newPass" placeholder="••••••••">
+                </div>
+              </div>
+
+              <button class="btn-primary" onclick="changePasswordSimulate()">Update Password</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL: SYSTEM STATUS -->
+        <div id="panel-system" class="tab-panel">
+          <div class="stats-container" style="margin-bottom: 30px;">
+            <div class="stat-card">
+              <div class="stat-card-icon" style="color: var(--success-color); background: rgba(16, 185, 129, 0.15)">
+                <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              </div>
+              <div class="stat-card-info">
+                <h3>Backend Server</h3>
+                <div class="value" id="system-server-status" style="color: var(--success-color);">ONLINE</div>
+                <div class="sub-text">Port: 3000</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-card-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div class="stat-card-info">
+                <h3>Response Latency</h3>
+                <div class="value" id="system-latency">4.2 ms</div>
+                <div class="sub-text">Sub-millisecond DB querying</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-card-icon" style="color: var(--warning-color); background: rgba(245, 158, 11, 0.15)">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
+              </div>
+              <div class="stat-card-info">
+                <h3>Database Engine</h3>
+                <div class="value" id="system-database">SQLite 3</div>
+                <div class="sub-text">Local file-based store</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-panel-card">
+            <h3 style="margin-bottom: 15px;">System Console</h3>
+            <div id="system-console-log" style="background: rgba(0,0,0,0.25); border: 1px solid var(--panel-border); padding: 15px; border-radius: 12px; font-family: monospace; font-size: 13px; line-height: 1.6; color: var(--success-color);">
+              <p style="color: var(--text-secondary)">[2026-05-26 09:30:15] Initializing secure environment connection...</p>
+              <p style="color: var(--text-secondary)">[2026-05-26 09:30:15] SQLite engine database file mapping validated successfully.</p>
+              <p style="color: var(--text-secondary)">[2026-05-26 09:30:15] REST Application interfaces initialized on port 3000.</p>
+              <p>[2026-05-26 09:30:40] Dashboard connection established via secure JWT validation header.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const API = "http://localhost:3000";
+    
+    // Helper to decode Base64URL and standard Base64 safely with UTF-8 support
+    function safeAtob(str) {
+        try {
+            let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+            while (base64.length % 4) {
+                base64 += '=';
+            }
+            return decodeURIComponent(atob(base64).split('').map(function(c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+        } catch (e) {
+            try {
+                return atob(str);
+            } catch (err) {
+                console.error("Base64 decode failed:", err);
+                return "{}";
+            }
+        }
+    }
+
+    let token = localStorage.getItem("token");
+    let countdownMinutes = 59;
+    let countdownSeconds = 59;
+
+    // Toast Notification System for Dashboard
+    function showToast(title, message, type = "info") {
+        const container = document.getElementById("toast-container");
+        if (!container) return;
+
+        const toast = document.createElement("div");
+        toast.className = `toast toast-${type}`;
+
+        let iconSvg = "";
+        if (type === "success") {
+            iconSvg = `<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+        } else if (type === "error") {
+            iconSvg = `<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
+        } else if (type === "warning") {
+            iconSvg = `<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
+        } else {
+            iconSvg = `<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+        }
+
+        toast.innerHTML = `
+            <div class="toast-icon">${iconSvg}</div>
+            <div class="toast-content">
+                <div class="toast-title">${title}</div>
+                <div class="toast-msg">${message}</div>
+            </div>
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        `;
+
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.style.animation = "toastOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards";
+                setTimeout(() => {
+                    if (toast.parentNode) toast.remove();
+                }, 300);
+            }
+        }, 3000);
+    }
+
+    // Load user dashboard details
+    async function loadData() {
+      if (!token) return;
+
+      try {
+          const res = await fetch(API + "/dashboard", {
+            headers: { "Authorization": token }
+          });
+
+          const data = await res.json();
+          if (res.ok) {
+              // Parse user claims (username/role)
+              const parts = token.split('.');
+              let username = "User";
+              let role = "user";
+              if (parts.length === 3) {
+                  try {
+                      const payload = JSON.parse(safeAtob(parts[1]));
+                      username = payload.username || username;
+                      role = payload.role || role;
+                  } catch (e) { console.error("Error decoding JWT payload: ", e); }
+              }
+
+              // Welcome values
+              document.getElementById('welcomeTitle').innerText = `Welcome, ${username}!`;
+              document.getElementById('userSidebarName').innerText = username;
+              document.getElementById('userSidebarRole').innerText = `Role: ${role}`;
+              document.getElementById('avatarIcon').innerText = username.charAt(0);
+              
+              // Settings values
+              document.getElementById('settings-username').innerText = username;
+              document.getElementById('settings-role').innerText = role;
+              document.getElementById('account-tier').innerText = role;
+              document.getElementById('role-subtitle').innerText = `Access: ${role} permissions`;
+
+              showToast("Secure Connection", "Dashboard credentials loaded successfully.", "success");
+              
+              // Calculate custom security score
+              adjustSecurityGauge(role === 'admin' ? 95 : 85);
+          } else {
+              showToast("Session Error", "Redirecting back to login screen.", "error");
+              setTimeout(logout, 1500);
+          }
+      } catch (err) {
+          console.warn("Backend server offline, switching to client-side simulation dashboard...", err);
+          loadSimulatedDashboard();
+      }
+    }
+
+    function loadSimulatedDashboard() {
+        const parts = token.split('.');
+        let username = "User";
+        let role = "user";
+        if (parts.length === 3) {
+            try {
+                const payload = JSON.parse(safeAtob(parts[1]));
+                username = payload.username || username;
+                role = payload.role || role;
+            } catch (e) { console.error("Error decoding mock JWT payload: ", e); }
+        }
+
+        // Welcome values
+        document.getElementById('welcomeTitle').innerText = `Welcome, ${username}! (Local Mode)`;
+        document.getElementById('userSidebarName').innerText = username;
+        document.getElementById('userSidebarRole').innerText = `Role: ${role}`;
+        document.getElementById('avatarIcon').innerText = username.charAt(0);
+        
+        // Settings values
+        document.getElementById('settings-username').innerText = username;
+        document.getElementById('settings-role').innerText = role;
+        document.getElementById('account-tier').innerText = role;
+        document.getElementById('role-subtitle').innerText = `Access: ${role} permissions (Simulated)`;
+
+        // Adjust system console / status elements to Local simulation
+        const sysStatusEl = document.getElementById("system-server-status");
+        if (sysStatusEl) {
+            sysStatusEl.innerText = "SIMULATED";
+            sysStatusEl.style.color = "var(--warning-color)";
+        }
+
+        const sysLatencyEl = document.getElementById("system-latency");
+        if (sysLatencyEl) {
+            sysLatencyEl.innerText = "0.1 ms";
+        }
+
+        const sysDbEl = document.getElementById("system-database");
+        if (sysDbEl) {
+            sysDbEl.innerText = "LocalStorage (Browser)";
+        }
+
+        const sysConsoleEl = document.getElementById("system-console-log");
+        if (sysConsoleEl) {
+            sysConsoleEl.innerHTML = `
+              <p style="color: var(--text-secondary)">[${new Date().toISOString().slice(0,10)} 09:30:15] Backend offline. Initializing client-side fallback engine...</p>
+              <p style="color: var(--text-secondary)">[${new Date().toISOString().slice(0,10)} 09:30:15] LocalStorage mapping validated successfully.</p>
+              <p style="color: var(--text-secondary)">[${new Date().toISOString().slice(0,10)} 09:30:15] Virtual environment active (No Node dependencies required).</p>
+              <p>[${new Date().toISOString().slice(0,10)} 09:30:40] Dashboard connection established via virtual JWT header validation.</p>
+            `;
+        }
+
+        showToast("Local Database Active", "Running in client-side simulation mode.", "warning");
+        adjustSecurityGauge(role === 'admin' ? 95 : 85);
+    }
+
+    function adjustSecurityGauge(percentage) {
+        const gauge = document.getElementById("score-gauge");
+        const scoreVal = document.getElementById("security-score");
+        const scoreText = document.getElementById("score-text");
+        if (!gauge) return;
+
+        scoreVal.innerText = `${percentage}%`;
+        scoreText.innerText = `${percentage}%`;
+        
+        // Stroke dasharray represents perimeter: 2 * PI * r = 2 * 3.14159 * 36 = 226
+        const offset = 226 - (226 * percentage) / 100;
+        gauge.style.strokeDashoffset = offset;
+    }
+
+    function switchTab(tabId, el) {
+      // Hide all panels
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => panel.classList.remove('active'));
+
+      // Show targeted panel
+      document.getElementById(`panel-${tabId}`).classList.add('active');
+
+      // Update sidebar state
+      const menuItems = document.querySelectorAll('.menu-item');
+      menuItems.forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    // Simulated Action Change Password
+    function changePasswordSimulate() {
+        const oldP = document.getElementById("oldPass").value;
+        const newP = document.getElementById("newPass").value;
+
+        if (!oldP || !newP) {
+            showToast("Required Fields", "Please enter current and new passwords.", "warning");
+            return;
+        }
+
+        if (newP.length < 6) {
+            showToast("Weak Password", "New password must be at least 6 characters.", "warning");
+            return;
+        }
+
+        showToast("Success", "Password updated successfully! (Simulation Mode)", "success");
+        document.getElementById("oldPass").value = "";
+        document.getElementById("newPass").value = "";
+    }
+
+    // Activity Logs Generation
+    function generateActivityLogs() {
+        const tbody = document.getElementById("logsTableBody");
+        if (!tbody) return;
+
+        const dates = [
+            new Date(Date.now() - 1000 * 60 * 2).toLocaleString(),
+            new Date(Date.now() - 1000 * 60 * 30).toLocaleString(),
+            new Date(Date.now() - 1000 * 60 * 120).toLocaleString(),
+            new Date(Date.now() - 1000 * 60 * 360).toLocaleString(),
+        ];
+
+        const logs = [
+            { event: "Login Success", time: dates[0], device: "Desktop (Chrome/Windows)", ip: "192.168.1.104", status: "Success", type: "green" },
+            { event: "Token Verification", time: dates[0], device: "Desktop (Chrome/Windows)", ip: "192.168.1.104", status: "Success", type: "green" },
+            { event: "Profile Dashboard Load", time: dates[0], device: "Desktop (Chrome/Windows)", ip: "192.168.1.104", status: "Success", type: "green" },
+            { event: "Password Check Simulation", time: dates[1], device: "Desktop (Chrome/Windows)", ip: "192.168.1.104", status: "Info", type: "blue" },
+            { event: "Previous Session Expiration", time: dates[2], device: "Desktop (Chrome/Windows)", ip: "192.168.1.104", status: "Expired", type: "blue" },
+            { event: "Failed Login Attempt", time: dates[3], device: "Mobile (Safari/iOS)", ip: "172.56.21.99", status: "Failed", type: "red" }
+        ];
+
+        tbody.innerHTML = logs.map(l => `
+            <tr>
+              <td><strong>${l.event}</strong></td>
+              <td>${l.time}</td>
+              <td style="color: var(--text-secondary); font-size: 13px;">${l.device}</td>
+              <td><code style="background: rgba(255,255,255,0.03); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--panel-border); font-size: 12px;">${l.ip}</code></td>
+              <td><span class="badge badge-${l.type}">${l.status}</span></td>
+            </tr>
+        `).join('');
+    }
+
+    function refreshLogs() {
+        generateActivityLogs();
+        showToast("Refreshed", "Live activity table has been loaded.", "info");
+    }
+
+    // Token Countdown Timer
+    function startCountdown() {
+        const sessionTime = document.getElementById("session-time");
+        if (!sessionTime) return;
+
+        const timer = setInterval(() => {
+            if (countdownSeconds === 0) {
+                if (countdownMinutes === 0) {
+                    clearInterval(timer);
+                    showToast("Token Expired", "Logging out due to token expiration.", "error");
+                    setTimeout(logout, 2000);
+                    return;
+                }
+                countdownMinutes--;
+                countdownSeconds = 59;
+            } else {
+                countdownSeconds--;
+            }
+
+            const formattedMinutes = countdownMinutes.toString().padStart(2, '0');
+            const formattedSeconds = countdownSeconds.toString().padStart(2, '0');
+            sessionTime.innerText = `${formattedMinutes}m ${formattedSeconds}s`;
+        }, 1000);
+    }
+
+    function logout() {
+      localStorage.removeItem("token");
+      window.location.href = "index.html";
+    }
+
+    // Theme switching
+    function toggleTheme() {
+        const body = document.body;
+        body.classList.toggle("light-mode");
+        const isLight = body.classList.contains("light-mode");
+        localStorage.setItem("theme", isLight ? "light" : "dark");
+    }
+
+    function initTheme() {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "light") {
+            document.body.classList.add("light-mode");
+        } else {
+            document.body.classList.remove("light-mode");
+        }
+    }
+
+    // Init Date Header
+    function initDate() {
+        const dateEl = document.getElementById("currentDate");
+        if (dateEl) {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dateEl.innerText = new Date().toLocaleDateString(undefined, options);
+        }
+    }
+
+    // Initial pull on load
+    window.onload = () => {
+        initTheme();
+        initDate();
+        if (!localStorage.getItem("token")) {
+            window.location.href = "index.html";
+        } else {
+            loadData();
+            generateActivityLogs();
+            startCountdown();
+        }
+    };
+  </script>
+
+</body>
+</html>

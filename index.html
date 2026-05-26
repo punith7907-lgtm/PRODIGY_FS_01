@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Auth System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Theme Switcher -->
+  <div style="position: fixed; top: 24px; right: 24px; z-index: 1000;">
+    <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark/light theme">
+      <!-- Moon Icon (Default: Dark Mode) -->
+      <svg class="moon-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <!-- Sun Icon -->
+      <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+    </button>
+  </div>
+
+  <!-- Background Shapes -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Toast Container for Notifications -->
+  <div id="toast-container" style="top: 80px;"></div>
+
+  <!-- Auth Card -->
+  <div class="container" id="auth-card">
+    <div class="auth-header">
+      <div class="icon" id="auth-icon">
+        <!-- Shield Lock Icon -->
+        <svg viewBox="0 0 24 24" width="32" height="32" stroke="#6366f1" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <rect x="9" y="11" width="6" height="5" rx="1"></rect>
+          <path d="M12 11V9a2 2 0 0 0-4 0v2"></path>
+        </svg>
+      </div>
+      <h2 id="title">Welcome Back</h2>
+      <p id="subtitle">Log in to manage your secure dashboard</p>
+    </div>
+
+    <!-- Username Form Group -->
+    <div class="form-group">
+      <label for="user">Username</label>
+      <div class="input-container">
+        <span class="input-icon-left">
+          <!-- User SVG Icon -->
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </span>
+        <input type="text" id="user" placeholder="Enter your username" autocomplete="username">
+      </div>
+    </div>
+
+    <!-- Password Form Group -->
+    <div class="form-group" style="margin-bottom: 24px;">
+      <label for="pass">Password</label>
+      <div class="input-container">
+        <span class="input-icon-left">
+          <!-- Lock SVG Icon -->
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </span>
+        <input type="password" id="pass" placeholder="••••••••" autocomplete="current-password">
+        <button class="input-icon-right" type="button" onclick="togglePasswordVisibility()" id="toggle-password-btn" aria-label="Toggle password visibility">
+          <!-- Eye Icon -->
+          <svg id="eye-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Password Strength Container (for registration) -->
+    <div class="strength-container" id="strength-container">
+      <div class="strength-bar-bg">
+        <div class="strength-bar" id="strength-bar"></div>
+      </div>
+      <div class="strength-text">Password strength: <span id="strength-label">weak</span></div>
+    </div>
+
+    <!-- Submit Button -->
+    <button class="btn-primary" id="submitBtn" onclick="submitForm()">
+      <span id="btn-text">Log In</span>
+      <div class="spinner" id="spinner"></div>
+    </button>
+
+    <!-- Toggle between Login and Register -->
+    <div class="toggle" onclick="toggleForm()">
+      <span id="toggleText">Don't have an account?</span>
+      <span id="toggleLink">Register</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
